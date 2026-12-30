@@ -1,0 +1,415 @@
+@import "tailwindcss" source("./");
+@import "./game/race.css";
+@import "./game/review.css";
+body {
+  margin: 0;
+  color: #123965;
+  font:
+    800 clamp(17px, 1.55vw, 32px)/1.25 "Trebuchet MS",
+    Arial,
+    sans-serif;
+  background: #76d5fa url(/park.svg) center/100% 100% fixed no-repeat;
+}
+main,
+.overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  text-align: center;
+  gap: 2.6vmin;
+  padding: 2vmin;
+}
+nav {
+  position: absolute;
+  top: 3vmin;
+  left: 3vmin;
+  right: 3vmin;
+  z-index: 2;
+}
+button,
+input,
+.choices section {
+  background: white;
+  border-radius: 1em;
+  border: 3px solid #174276;
+  box-shadow: 0 0.19em #164474;
+  min-height: 48px;
+  padding: 0.65em 1em;
+  font: inherit;
+  color: inherit;
+}
+button,
+.choices section {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  touch-action: none;
+  transition: transform 0.14s;
+  user-select: none;
+}
+button:hover {
+  transform: translateY(-3px);
+}
+button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+button svg:not(.racer) {
+  width: 1.3em;
+  height: 1.3em;
+  flex-shrink: 0;
+  stroke-width: 2.8;
+}
+nav button {
+  border-color: white;
+  color: #13497e;
+  box-shadow: 0 0.2em #469ed3;
+  font-size: max(15px, 1.24vw);
+}
+nav button:last-child {
+  padding: 0.7em;
+}
+.hero {
+  position: relative;
+  width: min(100%, 172dvh);
+  height: min(54vw, 96dvh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6vmin;
+}
+.mascot {
+  position: absolute;
+  width: 23%;
+  left: 6%;
+  bottom: 15%;
+  transform: rotate(-7deg);
+}
+.mascot.right {
+  left: auto;
+  right: 6%;
+  transform: rotate(7deg);
+}
+.hop {
+  animation: bounce 2.3s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.right .hop {
+  animation-delay: -1.1s;
+}
+@keyframes bounce {
+  50% {
+    transform: translateY(-8px) scale(1.01, 0.99);
+  }
+}
+.logo {
+  transform: rotate(-4deg);
+  margin-top: -4vmin;
+}
+h1,
+.overlay h2 {
+  color: #164987;
+  font-weight: 1000;
+  font-size: clamp(32px, 5vw, 90px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em white;
+  filter: drop-shadow(0 0.06em #17477f);
+  overflow-wrap: anywhere;
+  max-width: 95vw;
+}
+.logo h1 {
+  font:
+    1000 min(9.3vw, 16.5dvh)/0.9 "Arial Black",
+    Arial,
+    sans-serif;
+  color: white;
+  -webkit-text-stroke: 0.105em #123d79;
+  letter-spacing: -0.065em;
+  filter: drop-shadow(0 0.05em #123d79) drop-shadow(0 0 0.026em white);
+}
+.logo span {
+  display: block;
+  color: #ffdc37;
+  font-size: 1.27em;
+  text-shadow: 0 0.044em #ff9435;
+  paint-order: stroke fill;
+}
+.logo p {
+  margin-top: 4vmin;
+  color: #154574;
+  font-size: min(1.85vw, 3.4dvh);
+  letter-spacing: 0.01em;
+}
+.cta {
+  background: linear-gradient(#ff9426, #ff610d);
+  color: white;
+  border: solid 0.13em white;
+  box-shadow:
+    0 0.2em #b74313,
+    0 0.35em 0.4em #87401244;
+  text-shadow: 0 0.09em #b7420c;
+  font-size: clamp(19px, 2.2vw, 48px);
+  border-radius: 2em;
+}
+.menu {
+  padding: 90px 3vw 6vh;
+}
+.menu > p {
+  background: #ffffffda;
+  padding: 0.45em 1em;
+  border-radius: 0.8em;
+}
+.menu > button:not(.cta) {
+  width: min(92vw, 28em);
+}
+.choices {
+  display: flex;
+  gap: 2vw;
+  max-width: 96vw;
+}
+.choices > * {
+  width: min(25vw, 16em);
+  flex-direction: column;
+  border-radius: 1.3em;
+  padding: 1.1em;
+}
+.choices b {
+  font-size: 4em;
+  color: #248aff;
+  line-height: 1;
+}
+.choices.grade-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(92vw, 44em);
+  gap: 1.5vw;
+}
+.choices.grade-choices > button { width: 100%; min-width: 0; }
+.grade-choices button:nth-child(3) b { color: #8b60d0; }
+@media (max-aspect-ratio: 1/1) {
+  .choices.grade-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vmin; }
+  .choices.grade-choices > button { width: 100%; }
+}
+.choices button:nth-child(2) b,
+.choices section:last-child {
+  color: #d73b4d;
+}
+.choices button:last-child b {
+  color: #008f68;
+}
+.choices small {
+  opacity: 0.75;
+}
+.choices svg.racer {
+  width: min(17vw, 29vh);
+}
+.choices section {
+  cursor: auto;
+  color: #1365ba;
+  overflow-wrap: anywhere;
+}
+form {
+  background: #fff;
+  border-radius: 1.3em;
+  padding: 3vmin;
+  width: min(94vw, 32em);
+  box-shadow: 0 0.35em #215381;
+}
+label,
+input {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+input {
+  margin-top: 0.35em;
+  box-shadow: none;
+  background: #eef7ff;
+  border-color: #3990fb;
+}
+label + label input {
+  background: #fff2f2;
+  border-color: #ff5a67;
+}
+fieldset {
+  display: flex;
+  gap: 0.5em;
+  margin: 1em auto;
+}
+legend {
+  margin-bottom: 0.4em;
+}
+fieldset button {
+  flex: 1;
+  padding: 0.45em 0.15em;
+  border-width: 2px;
+}
+button[aria-pressed="true"],
+article h2 {
+  background: var(--team, #1674dc);
+  color: white;
+}
+form .cta {
+  margin: auto;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #123761ed;
+  color: white;
+  z-index: 5;
+  overflow: auto;
+}
+.overlay p {
+  max-width: 35em;
+}
+.overlay button {
+  color: #153969;
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    height: 86dvh;
+    justify-content: flex-start;
+    padding-top: 10dvh;
+  }
+  .logo h1 {
+    font-size: 16vw;
+  }
+  .logo p {
+    font-size: 4vw;
+  }
+  .mascot {
+    width: 36%;
+    bottom: 17%;
+    left: 9%;
+  }
+  .mascot.right {
+    right: 9%;
+  }
+  .hero .cta {
+    position: absolute;
+    bottom: 3%;
+  }
+  .choices > * {
+    width: 41vw;
+    padding: 0.6em;
+  }
+  .choices:has(b) > * {
+    width: 29vw;
+  }
+  .choices b {
+    font-size: 2.3em;
+  }
+}
+@media (max-height: 540px) {
+  .overlay {
+    justify-content: safe center;
+  }
+  .hero .cta {
+    padding: 0.45em 0.9em;
+  }
+  .menu {
+    padding-top: 66px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.menu > h1,
+.menu > .choices,
+.menu > form,
+.menu > button {
+  animation: arrive 0.2s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.4;
+    translate: 0 0.4em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+button:focus-visible {
+  outline: 4px solid #122958;
+  outline-offset: 4px;
+}
+.choices small {
+  opacity: 1;
+}
+.choices section:last-child {
+  color: #bc233a;
+}
+.choices section {
+  color: #105ca9;
+}
+button[aria-pressed="true"] {
+  background: #1265be;
+}
+button:not(.arena button) {
+  touch-action: manipulation;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .menu {
+    padding: 9px 2vw 15px;
+    gap: 2vh;
+    font-size: 15px;
+  }
+  .menu h1 {
+    font-size: 7.2vh;
+    max-width: 70vw;
+  }
+  .menu > p {
+    padding: 0.18em 0.75em;
+  }
+  .menu form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65em;
+    padding: 0.8em;
+    width: 78vw;
+  }
+  .menu form > div,
+  .menu form > .cta {
+    grid-column: 1/-1;
+  }
+  .menu fieldset {
+    margin: 0;
+    min-width: 0;
+    gap: 0.3em;
+    width: 100%;
+  }
+  .menu input,
+  .menu fieldset button {
+    min-height: 44px;
+    padding: 0.3em;
+  }
+  .menu .cta {
+    font-size: 17px;
+    padding: 0.42em 1em;
+  }
+  .menu .choices section {
+    padding: 0.55em;
+    gap: 0.26em;
+  }
+  .menu > button {
+    padding: 0.3em;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu > * {
+    animation: none !important;
+  }
+}

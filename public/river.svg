@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" preserveAspectRatio="none">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6edff3"/><stop offset=".32" stop-color="#fffddc"/></linearGradient>
+<g id="pine"><path stroke="#745034" stroke-width="12" d="M0 0v-60"/><path fill="#107966" d="M-49-23L0-137 49-23Z"/><path fill="#2bb47a" d="M-40-62L0-160 40-62Z"/></g>
+<g id="pad"><ellipse rx="35" ry="14" fill="#116d72"/><ellipse cy="-5" rx="34" ry="14" fill="#77d44f"/><path fill="#ff83ba" d="M0-10Q-20-8-24-28L-8-22 0-38 9-22 24-28Q20-8 0-10"/></g>
+</defs>
+<rect width="900" height="800" fill="url(#sky)"/><circle cx="677" cy="83" r="50" fill="#fff4a9"/>
+<path fill="white" d="M72 80a34 34 0 0 1 41-26 58 58 0 0 1 112 3 29 29 0 0 1 33 23ZM410 43a20 20 0 0 1 25-14 31 31 0 0 1 60 0 22 22 0 0 1 26 14Z"/>
+<path fill="#589fb0" d="M0 220L279 38 450 171 579 69 831 216 900 73V800H0"/><path fill="#eefeff" d="M203 88L279 38 346 90 280 72 255 92 239 77Z"/>
+<path fill="#22a68e" d="M0 122Q126 106 340 224Q602 99 900 148V800H0"/>
+<use href="#pine" transform="translate(25 213) scale(0.55)"/><use href="#pine" transform="translate(80 213) scale(0.76)"/><use href="#pine" transform="translate(136 213) scale(0.97)"/><use href="#pine" transform="translate(196 213) scale(0.55)"/><use href="#pine" transform="translate(750 213) scale(0.76)"/><use href="#pine" transform="translate(812 213) scale(0.97)"/><use href="#pine" transform="translate(873 213) scale(0.55)"/>
+<path fill="#91cc5b" d="M0 206Q450 180 900 210V800H0"/>
+<path fill="#3bcada" d="M0 234Q300 204 900 228V757Q480 720 0 762Z"/>
+<use href="#pad" x="104" y="743"/><use href="#pad" x="747" y="737"/><use href="#pad" x="821" y="755"/>
+</svg>

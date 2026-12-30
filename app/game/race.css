@@ -1,0 +1,582 @@
+.match {
+  height: 100dvh;
+  gap: 1.6vh;
+  padding: 1.6vh 1vw;
+  font-size: clamp(13px, min(1.62vw, 3.2vh), 52px);
+  user-select: none;
+}
+.match header,
+.match header div,
+.match header strong,
+.match h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45em;
+}
+.match header {
+  width: 100%;
+  height: max(46px, 9vh);
+  background: #143b73;
+  color: white;
+  border-radius: 0.8em;
+  padding: 0 0.7em;
+  position: relative;
+}
+.match header strong {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffe57b;
+  font-size: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+.match header button {
+  color: #153b70;
+  padding: 0.35em;
+  border: 0;
+  min-height: 0;
+  border-radius: 0.5em;
+}
+.arena {
+  display: grid;
+  grid-template-columns: 24% 52% 24%;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.arena article {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 0.18em solid var(--team, #1674dc);
+  border-radius: 1em;
+  padding: 0.42em;
+  gap: 1.1vh;
+  overflow: auto;
+  touch-action: none;
+}
+.arena .red {
+  --team: #d73348;
+  grid-column: 3;
+}
+.arena h2 {
+  border-radius: 0.6em;
+  padding: 0.42em;
+  overflow-wrap: anywhere;
+  font-size: 0.94em;
+}
+.prompt {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+.prompt span {
+  font-size: 1.8em;
+}
+.arena article button {
+  border-color: var(--team, #1674dc);
+  box-shadow: 0 0.13em var(--team, #1674dc);
+  min-height: 10%;
+  padding: 0.4em 0.1em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.arena article button.solution {
+  background: #c2f9c9;
+  border-color: #0e9150;
+}
+.arena output {
+  min-height: 3.8em;
+  font-size: 0.76em;
+  display: grid;
+  align-content: center;
+}
+.good {
+  color: #087444;
+}
+.retry {
+  color: #ab3c13;
+}
+.track {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 1.5%;
+  border-radius: 1em;
+  border: 0.15em solid white;
+  overflow: hidden;
+  position: relative;
+  background: url(/field.svg) center/100% 100%;
+}
+.track.river {
+  background-image: url(/river.svg);
+}
+.course {
+  position: absolute;
+  inset: 30% 0 10%;
+  background: linear-gradient(#e18b53, #ffc888 48%, #e18b53 50%, #ffc888);
+  border-block: 0.22em solid #fff3d0;
+}
+.river .course {
+  background: linear-gradient(#189bcf, #35d3e1);
+  border-color: #82f1ea;
+}
+.lane {
+  height: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lane + .lane {
+  border-top: 0.14em dashed #fff7d0;
+}
+.river .lane + .lane {
+  border-top: 0.34em dotted #ffdf7c;
+}
+.start,
+.finish {
+  position: absolute;
+  bottom: 100%;
+  left: 10%;
+  transform: translateX(-50%);
+  background: #17528a;
+  color: white;
+  padding: 0.33em 0.55em;
+  font-size: 0.72em;
+  border-radius: 0.5em 0.5em 0 0;
+}
+.finish {
+  left: 90%;
+  background: #be3342;
+}
+.course:before,
+.course:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 10%;
+  width: 0.18em;
+  background: white;
+}
+.course:after {
+  left: 89%;
+  width: 2%;
+  background: repeating-conic-gradient(#143354 0 25%, white 0 50%) center/100%
+    1.3em;
+}
+.vehicle {
+  width: 20%;
+  transition: transform 0.54s ease-out;
+}
+.vehicle > div {
+  transform-origin: bottom center;
+}
+.vehicle svg {
+  width: 100%;
+  max-height: 22vh;
+  overflow: visible;
+}
+.field .move {
+  animation: jump 0.6s ease-out;
+}
+.vehicle .miss {
+  animation: shake 0.36s;
+}
+.vehicle .victor {
+  animation: jump 0.52s infinite;
+}
+.river .racer ellipse:first-child {
+  fill: #036987;
+}
+.river .racer .hop {
+  animation: float 2s ease-in-out infinite;
+}
+.river .oar {
+  transform-origin: 204px 214px;
+  animation: paddle 2.2s ease-in-out infinite;
+}
+.river .move .oar {
+  animation: stroke 0.55s;
+}
+.river .vehicle:before,
+.river .lane:before {
+  content: "";
+  position: absolute;
+  inset: 88% 8% 1%;
+  border: 0.1em solid #c6ffff;
+  border-radius: 50%;
+  animation: ripple 1.7s infinite;
+}
+.river .lane:before {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse, #ebffff88 0 15%, transparent 18%) 0 0/4em
+    1.4em;
+  animation: stream 5s linear infinite;
+}
+.count,
+.celebrate {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+.count {
+  background: #102e5855;
+}
+.count b,
+.celebrate strong {
+  padding: 0.22em 0.6em;
+  background: #123e78;
+  color: #ffdf50;
+  border: 0.06em solid white;
+  border-radius: 1em;
+  font-size: 14vmin;
+  animation: pop 0.32s;
+}
+.celebrate strong {
+  font-size: 5vmin;
+}
+.celebrate i {
+  position: absolute;
+  top: -3vh;
+  width: 1vmin;
+  height: 2vmin;
+  animation: fall 1.4s linear forwards;
+}
+.match[data-phase="PAUSED"] .arena * {
+  animation-play-state: paused;
+}
+@keyframes jump {
+  42% {
+    transform: translateY(-40%) rotate(6deg);
+  }
+  78% {
+    transform: scale(1.12, 0.86);
+  }
+}
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-6%);
+  }
+  50% {
+    transform: translateX(6%);
+  }
+}
+@keyframes paddle {
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+@keyframes stroke {
+  40% {
+    transform: rotate(-55deg);
+  }
+  80% {
+    transform: rotate(18deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-4%) rotate(3deg);
+  }
+}
+@keyframes ripple {
+  to {
+    transform: scale(1.55, 2);
+    opacity: 0;
+  }
+}
+@keyframes stream {
+  to {
+    background-position: -4em 0;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(640deg);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.55);
+  }
+}
+@media (max-height: 540px) {
+  .match {
+    font-size: clamp(11px, 3.45vh, 17px);
+  }
+  .arena article {
+    padding: 0.25em;
+    gap: 0.95vh;
+  }
+  .arena article button,
+  .arena h2 {
+    padding: 0.12em;
+    border-width: 2px;
+  }
+  .prompt span {
+    font-size: 1.35em;
+  }
+  .arena output {
+    min-height: 2.6em;
+  }
+  .match header button {
+    padding: 0.52em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .arena {
+    grid-template-columns: 49% 49%;
+    grid-template-rows: 29% 70%;
+    gap: 1% 2%;
+  }
+  .track {
+    grid-column: 1/3;
+    margin: 0;
+  }
+  .vehicle svg {
+    max-height: 7vh;
+  }
+  .arena .red {
+    grid-column: 2;
+  }
+  .match header strong {
+    position: static;
+    transform: none;
+  }
+  .match header strong svg {
+    display: none;
+  }
+  .match header span {
+    max-width: 24%;
+  }
+}
+
+/* Grade 4 cue cards: locally rendered, larger and easier to interpret. */
+.arena .prompt .grade4-cue { height: min(17vh, 15vw); width: 100%; }
+.grade4-cue .scene-tile {
+  position: relative;
+  width: min(94%, 240px);
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .08em;
+  background: linear-gradient(150deg,#fff7dc,#dff4ff);
+  border: 2px solid #cadfee;
+  border-radius: .7em;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: clamp(21px, min(3.1vw, 5.6vh), 58px);
+  line-height: 1;
+  overflow: hidden;
+}
+.grade4-cue .scene-main { font-size: 1.3em; line-height: 1.1; }
+.grade4-cue .scene-side { font-size: .68em; line-height: 1; }
+.grade4-cue .scene-6 { background: linear-gradient(145deg, #d6e5ff, #b1c6f9); }
+.grade4-cue .scene-7 { background: linear-gradient(145deg, #fff7d2, #ffe2a9); }
+.grade4-cue .scene-12 { background: linear-gradient(145deg, #e3f9d9, #bcecd5); }
+.grade4-cue .direction-sign, .grade4-cue .stop-sign {
+  height: 90%; aspect-ratio: 1; max-width: 94%; display: flex;
+  align-items: center; justify-content: center; color: #fff;
+  font-size: clamp(14px, 2vw, 32px); flex-shrink: 0;
+}
+.grade4-cue .direction-sign { background: #1768b7; border: 3px solid #143f70; border-radius: 14%; box-shadow: inset 0 0 0 3px #e6f5ff; }
+.grade4-cue .direction-sign svg { width: 72%; height: 72%; stroke: white; }
+.grade4-cue .stop-sign { background: #bc2436; clip-path: polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%); }
+.grade4-cue .stop-sign b { font-size: 1.1em; font-weight: 900; color: white; }
+.grade4-cue.clock-cue svg, .grade4-cue.position-cue svg { max-width: 100%; }
+.review-prompt .cue.grade4-cue { height: clamp(100px, 18vh, 190px); }
+.review-prompt .cue.grade4-cue.clock-cue svg, .review-prompt .cue.grade4-cue.position-cue svg { max-width: 100%; }
+@media (max-aspect-ratio: 1/1) {
+  .arena .prompt .grade4-cue { height: 10vh; }
+  .grade4-cue .scene-tile { font-size: clamp(18px, 5vw, 32px); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .arena .prompt .grade4-cue { width: auto; flex: 0 0 34%; height: 12vh; }
+  .grade4-cue .scene-tile { width: 100%; font-size: 22px; border-radius: 8px; }
+  .grade4-cue .scene-main { font-size: 1.2em; }
+  .grade4-cue .scene-side { position: absolute; font-size: .54em; top: 3px; left: 3px; }
+  .grade4-cue .scene-side:last-child { top: auto; left: auto; bottom: 3px; right: 3px; }
+  .grade4-cue .direction-sign, .grade4-cue .stop-sign { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .match *,
+  .match *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.match header button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.match header {
+  height: max(52px, 9vh);
+}
+.arena article {
+  --team: #1065c4;
+}
+.arena article.red {
+  --team: #c72941;
+}
+.arena article button.incorrect {
+  background: #ffe4df;
+  border-color: #cb3144;
+}
+.arena article button.solution {
+  color: #06562d;
+}
+.arena article button {
+  min-height: max(44px, 10%);
+  border-radius: 0.72em;
+}
+.arena h2 span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.arena .prompt {
+  font-size: 1.1em;
+  gap: 0.45em;
+  line-height: 1.18;
+}
+.prompt .cue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08em;
+  min-width: 0;
+  height: min(12vh, 9vw);
+}
+.cue svg {
+  width: auto;
+  height: 100%;
+  max-width: 90%;
+}
+.cue svg:not(:only-child) {
+  width: 21%;
+  height: auto;
+}
+.cue[data-cue="Hello"] svg {
+  transform: rotate(-18deg);
+}
+.cue[data-cue="Goodbye"] svg {
+  transform: rotate(18deg);
+}
+.arena output {
+  font-size: 0.85em;
+  min-height: 2.55em;
+}
+.vehicle.advanced {
+  animation: advance 0.54s ease-out;
+}
+@keyframes advance {
+  from {
+    translate: -40% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.match[data-phase="PAUSED"] .arena *:before {
+  animation-play-state: paused;
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .match {
+    font-size: 19px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .match {
+    font-size: clamp(12px, 3.75vh, 17px);
+    gap: 1vh;
+    padding-block: 1vh;
+  }
+  .match header {
+    height: 48px;
+  }
+  .match header button {
+    padding: 0.18em;
+    box-shadow: none;
+  }
+  .arena article {
+    gap: 1.25vh;
+    padding: 0.22em;
+  }
+  .arena article button {
+    min-height: clamp(34px, 10.8vh, 46px);
+    padding: 0.05em;
+  }
+  .arena h2 {
+    font-size: 0.89em;
+    padding: 0.24em;
+  }
+  .arena h2 span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .arena .prompt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    gap: 0.2em;
+  }
+  .prompt .cue {
+    height: 10vh;
+    flex: 0 0 24%;
+  }
+  .prompt .cue:has(svg:nth-child(2)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cue svg:not(:only-child) {
+    width: 100%;
+    height: 4.65vh;
+  }
+  .arena output {
+    font-size: 0.82em;
+    min-height: 2.4em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .match {
+    font-size: clamp(16px, 3vw, 22px);
+  }
+  .match header {
+    padding: 0 0.32em;
+    gap: 0.15em;
+    height: 60px;
+  }
+  .match header button {
+    padding: 0.1em;
+    min-width: 44px;
+    min-height: 44px;
+    box-shadow: none;
+  }
+  .match header div {
+    gap: 0.24em;
+  }
+  .match header strong {
+    font-size: 1.1em;
+  }
+  .arena article {
+    padding: 0.29em;
+    gap: 1vh;
+  }
+  .arena article button {
+    font-size: 0.94em;
+  }
+  .prompt .cue {
+    height: 7.5vh;
+  }
+  .arena h2 {
+    padding: 0.28em;
+  }
+}

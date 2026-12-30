@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#51c9ff"/><stop offset=".7" stop-color="#e3fcff"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#c2ed51"/><stop offset="1" stop-color="#72cf47"/></linearGradient>
+<path id="c" fill="#fff" d="M0 0a45 45 0 0 1 60-42 78 78 0 0 1 151 2A45 45 0 0 1 270 0Z"/>
+<g id="tree"><rect x="-10" y="-80" width="20" height="100" rx="8" fill="#aa7547"/><path fill="#28ab81" d="M-60-65Q0-300 60-65C90 46-90 46-60-65"/><path fill="#52d682" d="M-54-85Q5-260 32-136Q34-45-54-44Z"/></g>
+<g id="flower" fill="white"><circle r="12"/><circle r="5" fill="#ffc022"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V900H0Z"/>
+<use href="#c" transform="translate(-90 340) scale(1.55)"/><use href="#c" transform="translate(1260 290) scale(1.45)"/><use href="#c" transform="translate(975 155) scale(.48)"/><use href="#c" transform="translate(330 205) scale(.55)"/>
+<path fill="#73dccc" d="M0 570Q185 247 558 590Q800 395 1100 573Q1420 212 1600 555V900H0"/>
+<path fill="#59cd83" d="M0 510Q300 520 605 675Q1200 460 1600 505V900H0"/>
+<use href="#tree" transform="translate(72 607) scale(1.32)"/><use href="#tree" transform="translate(183 608) scale(.68)"/><use href="#tree" transform="translate(1480 598)"/><use href="#tree" transform="translate(1570 615) scale(1.5)"/>
+<path fill="url(#grass)" d="M0 590Q800 685 1600 590V900H0Z"/>
+<path fill="#ffdc90" d="M755 639Q1050 719 389 900H1211Q760 730 845 639"/>
+<path fill="#f6c379" d="M0 704Q700 664 1600 704V812Q800 775 0 812"/>
+<path fill="none" stroke="#fff6d4" stroke-width="6" stroke-dasharray="44 26" d="M0 756Q800 720 1600 756"/>
+<use href="#flower" transform="translate(20 830) scale(0.45)"/><use href="#flower" transform="translate(1569 859) scale(0.68)"/><use href="#flower" transform="translate(62 888) scale(0.91)"/><use href="#flower" transform="translate(1527 847) scale(0.45)"/><use href="#flower" transform="translate(104 876) scale(0.68)"/><use href="#flower" transform="translate(1485 835) scale(0.91)"/><use href="#flower" transform="translate(146 864) scale(0.45)"/><use href="#flower" transform="translate(1443 893) scale(0.68)"/><use href="#flower" transform="translate(188 852) scale(0.91)"/><use href="#flower" transform="translate(1401 881) scale(0.45)"/><use href="#flower" transform="translate(230 840) scale(0.68)"/><use href="#flower" transform="translate(1359 869) scale(0.91)"/><use href="#flower" transform="translate(272 898) scale(0.45)"/><use href="#flower" transform="translate(1317 857) scale(0.68)"/><use href="#flower" transform="translate(314 886) scale(0.91)"/><use href="#flower" transform="translate(1275 845) scale(0.45)"/><use href="#flower" transform="translate(356 874) scale(0.68)"/><use href="#flower" transform="translate(1233 833) scale(0.91)"/>
+</svg>
