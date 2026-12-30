@@ -5,12 +5,14 @@ export function Menu({
   home,
   children,
   phase = "CONFIGURATION",
+  soundControl,
 }: {
   title: string;
   back?: () => void;
   home: () => void;
   children: React.ReactNode;
   phase?: "CONFIGURATION" | "RESULT";
+  soundControl?: React.ReactNode;
 }) {
   return (
     <main className="menu" data-phase={phase}>
@@ -20,9 +22,10 @@ export function Menu({
             <ArrowLeft />
           </button>
         )}
-        <button className="ml-auto" aria-label="Beranda" onClick={home}>
-          <Home />
-        </button>
+        <div className="ml-auto flex gap-2">
+          {soundControl}
+          <button aria-label="Beranda" onClick={home}><Home /></button>
+        </div>
       </nav>
       <h1>{title}</h1>
       {children}

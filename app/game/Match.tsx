@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Pause, Play, LogOut, Volume2, VolumeX, Timer } from "lucide-react";
 import { Fullscreen } from "../ui/Fullscreen";
 import { createRace, type Session, type View, type Team, winner } from "./race";
-import { effect, unlock } from "./sound";
+import { effect, unlock, setMusicPlaying } from "./sound";
 import { Cue } from "./Cue";
 import { Arena } from "./Arena";
 import type { AnswerEntry } from "./review-data";
@@ -11,20 +11,26 @@ export function Match({
   session,
   finish,
   home,
+  muted,
+  toggleSound,
 }: {
   session: Session;
   finish: (teams: Team[], history: AnswerEntry[]) => void;
   home: () => void;
+  muted: boolean;
+  toggleSound: () => void;
 }) {
   const [race] = useState(() => createRace(session, performance.now()));
   const [view, set] = useState<View>(() => race.snapshot(performance.now()));
-  const [muted, mute] = useState(false),
-    [exit, confirm] = useState(false);
-  const silent = useRef(false);
+  const [exit, confirm] = useState(false);
   const { phase, teams, seconds, count, settling } = view;
   useEffect(() => {
+    setMusicPlaying(phase === "COUNTDOWN" || phase === "PLAYING");
+    return () => setMusicPlaying(false);
+  }, [phase]);
+  useEffect(() => {
     if (phase === "FINISHED") {
-      if (!silent.current) effect(930);
+      effect(930);
       const timer = window.setTimeout(() => finish(teams, race.history()), 1750);
       return () => window.clearTimeout(timer);
     }
@@ -38,7 +44,7 @@ export function Match({
     const timer = window.setTimeout(
       () => {
         const next = race.snapshot(performance.now());
-        if (!silent.current && next.count !== count)
+        if (next.count !== count)
           effect(next.count ? 380 : 700);
         set(next);
       },
@@ -64,6 +70,7 @@ export function Match({
     set(race.snapshot(now));
   }
   function resume() {
+    if (!muted) unlock();
     const now = performance.now();
     race.resume(now);
     confirm(false);
@@ -71,7 +78,7 @@ export function Match({
   }
   function answer(i: number, value: string, now: number) {
     const accepted = race.answer(now, i, teams[i].question.id, value);
-    if (accepted !== undefined && !silent.current) effect(accepted ? 540 : 215);
+    if (accepted !== undefined) effect(accepted ? 540 : 215);
     set(race.snapshot(now));
   }
   const end = phase === "FINISHED",
@@ -95,14 +102,9 @@ export function Match({
           <Fullscreen />
           <button
             aria-label={muted ? "Aktifkan suara" : "Matikan suara"}
-            onClick={() => {
-              silent.current = !muted;
-              mute(!muted);
-              if (muted) {
-                unlock();
-                effect(500);
-              }
-            }}
+            onClick={toggleSound}
+            title={muted ? "Aktifkan musik dan efek" : "Matikan musik dan efek"}
+            aria-pressed={!muted}
           >
             {muted ? <VolumeX /> : <Volume2 />}
           </button>

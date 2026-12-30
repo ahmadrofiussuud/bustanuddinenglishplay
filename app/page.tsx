@@ -1,10 +1,10 @@
 "use client";
-import { useState, useCallback } from "react";
-import { Play, BookOpen, Trophy, Flag, Star } from "lucide-react";
+import { useState, useCallback, useEffect } from "react";
+import { Play, BookOpen, Trophy, Flag, Star, Volume2, VolumeX } from "lucide-react";
 import { topics, levels, general, select } from "./data/questions";
 import { queue } from "./lib/engine";
 import { Fullscreen } from "./ui/Fullscreen";
-import { unlock } from "./game/sound";
+import { unlock, setMusicPlaying, setSoundMuted } from "./game/sound";
 import { type Session, type Team, accuracy, winner } from "./game/race";
 import { Match } from "./game/Match";
 import { Racer } from "./game/Racer";
@@ -23,13 +23,38 @@ export default function App() {
     [score, result] = useState<Team[]>([]);
   const [history, setHistory] = useState<AnswerEntry[]>([]);
   const [help, toggle] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [audioReady, setAudioReady] = useState(false);
+  function enableAudio() {
+    setAudioReady(true);
+    if (!muted) unlock();
+  }
+  function toggleAudio() {
+    const next = audioReady ? !muted : false;
+    setAudioReady(true);
+    setMuted(next);
+    setSoundMuted(next);
+    if (!next) unlock();
+  }
+  useEffect(() => {
+    // Match controls its own phase; menu music is quiet during review/results.
+    if (step !== 5) setMusicPlaying(audioReady && !muted && step < 5);
+  }, [step, audioReady, muted]);
+  useEffect(() => () => setMusicPlaying(false), []);
+  const audioControl = (
+    <button aria-label={audioReady && !muted ? "Matikan suara" : "Aktifkan suara"}
+      title={audioReady && !muted ? "Matikan musik dan efek" : "Aktifkan musik dan efek"}
+      onClick={toggleAudio} aria-pressed={audioReady && !muted}>
+      {audioReady && !muted ? <Volume2 /> : <VolumeX />}
+    </button>
+  );
   const finish = useCallback((v: Team[], entries: AnswerEntry[]) => {
     result(v);
     setHistory(entries);
     go(6);
   }, []);
   function start() {
-    unlock();
+    enableAudio();
     setHistory([]);
     result([]);
     const pool = select(grade, topic, level);
@@ -49,7 +74,7 @@ export default function App() {
   }
   const home = () => { setHistory([]); result([]); go(0); };
   if (step === 5 && session)
-    return <Match session={session} finish={finish} home={home} />;
+    return <Match session={session} finish={finish} home={home} muted={muted} toggleSound={toggleAudio} />;
   if (step === 7 && session)
     return <Review history={history} names={session.names} back={() => go(6)} done={() => go(8)} />;
   if (step === 8 && session)
@@ -62,14 +87,14 @@ export default function App() {
             <BookOpen />
             Cara bermain
           </button>
-          <Fullscreen />
+          <div className="flex gap-2">{audioControl}<Fullscreen /></div>
         </nav>
         <div className="hero">
           <div className="mascot">
-            <Racer />
+            <Racer preview />
           </div>
           <div className="mascot right">
-            <Racer red />
+            <Racer red preview />
           </div>
           <div className="logo">
             <h1>
@@ -77,7 +102,7 @@ export default function App() {
             </h1>
             <p>Bahasa Inggris • Kelas 1–4 SD</p>
           </div>
-          <button className="cta" onClick={() => go(1)}>
+          <button className="cta" onClick={() => { enableAudio(); go(1); }}>
             <Play fill="white" />
             Mulai Bermain
           </button>
@@ -116,6 +141,7 @@ export default function App() {
       title={title}
       phase={step === 6 ? "RESULT" : "CONFIGURATION"}
       home={home}
+      soundControl={step < 5 ? audioControl : undefined}
       back={step < 6 ? () => go(step - 1) : undefined}
     >
       {step >= 2 && (
@@ -164,7 +190,7 @@ export default function App() {
                 go(4);
               }}
             >
-              <Racer boat={!!i} red={!!i} />
+              <Racer boat={!!i} red={!!i} preview />
               {t}
             </button>
           ))}

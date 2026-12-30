@@ -12,6 +12,19 @@ const fixtures = require("./fixtures.cjs");
       hasTouch: true,
     });
     p.setDefaultTimeout(20000);
+    await p.addInitScript(() => {
+      window.audioProbe = { started: 0, stopped: 0 };
+      const start = AudioBufferSourceNode.prototype.start;
+      const stop = AudioBufferSourceNode.prototype.stop;
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        if (this.loop) window.audioProbe.started++;
+        return start.apply(this, args);
+      };
+      AudioBufferSourceNode.prototype.stop = function (...args) {
+        if (this.loop) window.audioProbe.stopped++;
+        return stop.apply(this, args);
+      };
+    });
     p.on("pageerror", (e) => {
       throw e;
     });
@@ -122,6 +135,34 @@ const fixtures = require("./fixtures.cjs");
           assert.deepEqual(failures, [], "question overflow at width " + width);
         }
         assert.deepEqual(issues, [], step + " " + width + "x" + height);
+        if (["home", "games"].includes(step)) {
+          const clipped = await p.evaluate(() => {
+            const failures = [];
+            const samples = [0, .25, .42, .5, .78, .99];
+            function sampleRacers(root, boundary, label) {
+              const animations = root.getAnimations({ subtree: true }).filter(a => a.effect?.target?.closest('.racer,.vehicle'));
+              const states = animations.map(a => ({ a, time: a.currentTime, paused: a.playState === 'paused' }));
+              for (const a of animations) a.pause();
+              for (const t of samples) {
+                for (const a of animations) a.currentTime = Number(a.effect.getTiming().duration) * t;
+                for (const racer of root.querySelectorAll('.racer')) {
+                  const box = racer.getBoundingClientRect();
+                  for (const part of racer.querySelectorAll('path,ellipse,circle,rect,text')) {
+                    const r = part.getBoundingClientRect();
+                    if (r.left < boundary.left - 1.5 || r.right > boundary.right + 1.5 || r.top < boundary.top - 1.5 || r.bottom > boundary.bottom + 1.5 || r.left < box.left - 1.5 || r.right > box.right + 1.5 || r.top < box.top - 1.5 || r.bottom > box.bottom + 1.5) {
+                      failures.push([label, t, part.tagName, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]);
+                      break;
+                    }
+                  }
+                }
+              }
+              for (const {a,time,paused} of states) { a.currentTime = time; if (!paused) a.play(); }
+            }
+            sampleRacers(document.body, { left: 0, top: 0, right: innerWidth, bottom: innerHeight }, 'menu');
+            return failures.slice(0, 8);
+          });
+          assert.deepEqual(clipped, [], `racer clipping ${step} ${width}x${height}`);
+        }
       }
       await p.setViewportSize({ width: 1366, height: 768 });
     }
@@ -133,6 +174,7 @@ const fixtures = require("./fixtures.cjs");
     await click("Keluar layar penuh");
     await p.waitForFunction(() => !document.fullscreenElement);
     await click("Mulai Bermain");
+    await p.waitForFunction(() => window.audioProbe.started > 0);
     await layouts("grades");
     await click("Kelas 2");
     await layouts("topics");
@@ -156,7 +198,10 @@ const fixtures = require("./fixtures.cjs");
     await p.waitForSelector("[data-phase=PLAYING]");
     await layouts("game");
     await click("Matikan suara");
+    await p.waitForFunction(() => window.audioProbe.stopped > 0);
+    const beforeUnmute = await p.evaluate(() => window.audioProbe.started);
     await click("Aktifkan suara");
+    await p.waitForFunction(n => window.audioProbe.started > n, beforeUnmute);
     await click("Layar penuh");
     await p.waitForFunction(() => !!document.fullscreenElement);
     await click("Keluar layar penuh");

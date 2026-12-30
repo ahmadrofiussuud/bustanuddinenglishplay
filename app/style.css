@@ -95,9 +95,25 @@ nav button:last-child {
   right: 6%;
   transform: rotate(7deg);
 }
+.mascot .racer, .choices .racer {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.mascot, .hero, .choices button:has(.racer) { overflow: visible; }
 .hop {
   animation: bounce 2.3s ease-in-out infinite;
   transform-origin: center bottom;
+}
+.mascot .hop, .choices .hop {
+  animation-name: racer-preview-bounce;
+  transform-box: fill-box;
+}
+@keyframes racer-preview-bounce {
+  50% {
+    transform: translateY(-8px) scale(1.01, 0.99);
+  }
 }
 .right .hop {
   animation-delay: -1.1s;

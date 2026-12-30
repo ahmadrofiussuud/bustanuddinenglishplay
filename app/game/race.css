@@ -38,6 +38,7 @@
   min-height: 0;
   border-radius: 0.5em;
 }
+.match header button[aria-pressed="true"] { background: #fff; color: #153b70; }
 .arena {
   display: grid;
   grid-template-columns: 24% 52% 24%;

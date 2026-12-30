@@ -1,15 +1,17 @@
 export function Racer({
   red = false,
   boat = false,
+  preview = false,
 }: {
   red?: boolean;
   boat?: boolean;
+  preview?: boolean;
 }) {
   const color = red ? "#fb5056" : "#2784fa",
     fur = red ? "#fffaf4" : "#ffb340",
     ink = "#492b32";
   return (
-    <svg aria-hidden viewBox="0 0 300 340" className="racer">
+    <svg aria-hidden viewBox={preview ? "-20 -30 340 390" : "0 0 300 340"} className="racer">
       <ellipse
         cx="150"
         cy="322"
